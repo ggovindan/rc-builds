@@ -1,0 +1,94 @@
+// Lumenier LUX F7 HD (INAV 9.1.0, LUXF7HDV target) wiring for the Flite Test plane.
+// Edge colour = actual wire colour where known (8-pin cable, ESC lead, battery).
+// Two-colour edges (red + black/brown) are a +/− power pair.
+// Receiver jumper colours (orange/blue) are only a suggestion: label whatever you use.
+// Dashed = not used / taped off.
+// Render: dot -Tsvg wiring.dot -o wiring.svg
+digraph wiring {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=14, nodesep=0.5, ranksep=1.6, splines=spline,
+         label="LUX F7 HD + INAV plane wiring  (edge colour = wire colour, two-colour = +/− power pair, dashed = unused)\n", labelloc=t];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, penwidth=2.5, arrowsize=0.7, dir=none];
+
+  // ---------- column 1: power ----------
+  battery [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#ffe9c7">
+    <tr><td><b>3S LiPo</b></td></tr>
+    <tr><td port="main">main lead (XT60)</td></tr>
+    <tr><td port="pig">pigtail + / −</td></tr></table>>];
+
+  // ---------- column 2: ESC + rail ----------
+  esc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#e3ecff">
+    <tr><td><b>ESC 25A</b></td></tr>
+    <tr><td port="bat">BAT + / −</td></tr>
+    <tr><td port="mot">motor wires</td></tr>
+    <tr><td port="sig">3-pin lead: signal</td></tr>
+    <tr><td port="bec">3-pin lead: red / black (5V BEC)</td></tr></table>>];
+  motor [label=<<table border="1" cellborder="0" cellpadding="6" bgcolor="#e3ecff"><tr><td>Radial 1806 2280 kV motor</td></tr></table>>];
+  rail [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff6b3">
+    <tr><td><b>Servo power rail</b><br/>(5V from ESC BEC)</td></tr>
+    <tr><td port="in">in: + / −</td></tr>
+    <tr><td port="out">out: + / − to each servo and receiver</td></tr></table>>];
+
+  // ---------- column 3: flight controller ----------
+  fc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#dff5e1">
+    <tr><td colspan="2"><b>Lumenier LUX F7 HD (INAV)</b></td></tr>
+    <tr><td colspan="2" bgcolor="#c9ebcd"><i>8-pin ESC cable (bottom plug), far end cut</i></td></tr>
+    <tr><td port="vbat">red</td><td port="vbat_o">VBAT</td></tr>
+    <tr><td port="g">black</td><td port="g_o">G</td></tr>
+    <tr><td port="cur">green</td><td port="cur_o">CURR (unused)</td></tr>
+    <tr><td port="r6">yellow</td><td port="r6_o">R6/telemetry (unused)</td></tr>
+    <tr><td port="s1">white</td><td port="s1_o">S1</td></tr>
+    <tr><td port="s2">white</td><td port="s2_o">S2</td></tr>
+    <tr><td port="s3">white</td><td port="s3_o">S3</td></tr>
+    <tr><td port="s4">white (far right)</td><td port="s4_o">S4</td></tr>
+    <tr><td colspan="2" bgcolor="#c9ebcd"><i>left-edge pads (solder)</i></td></tr>
+    <tr><td port="led">LED</td><td port="led_o">S5 = motor</td></tr>
+    <tr><td port="tx6">TX6</td><td port="tx6_o">UART6 TX</td></tr>
+    <tr><td port="rx6">RX6</td><td port="rx6_o">UART6 RX</td></tr></table>>];
+
+  // ---------- column 4: servos, receiver ----------
+  ailL [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5"><tr><td port="sig">signal</td><td port="pwr">+ / −</td><td><b>Aileron L</b></td></tr></table>>];
+  ailR [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5"><tr><td port="sig">signal</td><td port="pwr">+ / −</td><td><b>Aileron R</b></td></tr></table>>];
+  elev [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5"><tr><td port="sig">signal</td><td port="pwr">+ / −</td><td><b>Elevator</b></td></tr></table>>];
+  rud  [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5"><tr><td port="sig">signal</td><td port="pwr">+ / −</td><td><b>Rudder</b></td></tr></table>>];
+  rx [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#f3e3ff">
+    <tr><td><b>BetaFPV ELRS PWM receiver</b><br/>(5CH Micro assumed: confirm pins in web UI)</td></tr>
+    <tr><td port="ch2">CH2 signal = Serial TX</td></tr>
+    <tr><td port="ch3">CH3 signal = Serial RX</td></tr>
+    <tr><td port="pwr">+ / − (any channel)</td></tr></table>>];
+  cap [label=<<table border="1" cellborder="0" cellpadding="5" bgcolor="#eeeeee"><tr><td>tape off<br/>(not used)</td></tr></table>>];
+
+  {rank=same; esc; rail; motor}
+  {rank=same; ailL; ailR; elev; rud; rx; cap}
+
+  // power
+  battery:main -> esc:bat   [color="red:black", penwidth=3, label="main lead"];
+  battery:pig  -> fc:vbat   [color="red", label="pigtail +"];
+  battery:pig  -> fc:g      [color="black", label="pigtail −"];
+  esc:mot      -> motor     [color="gray30", label="unchanged"];
+  esc:bec      -> rail:in   [color="red:black", label="ESC lead red/black"];
+
+  // ESC throttle signal to FC
+  esc:sig -> fc:led [color="goldenrod", label="ESC signal  [SOLDER 1]"];
+
+  // servo signals (verify which white = which servo with the servo test)
+  fc:s1_o -> ailL:sig [color="gray70", penwidth=3.5, label="white S1"];
+  fc:s2_o -> ailR:sig [color="gray70", penwidth=3.5, label="white S2"];
+  fc:s3_o -> elev:sig [color="gray70", penwidth=3.5, label="white S3"];
+  fc:s4_o -> rud:sig  [color="gray70", penwidth=3.5, label="white S4"];
+
+  // receiver serial (crossed over)
+  fc:rx6_o -> rx:ch2 [color="orange", label="RX6 ← receiver TX  [SOLDER 2]"];
+  fc:tx6_o -> rx:ch3 [color="blue",   label="TX6 → receiver RX  [SOLDER 3]"];
+
+  // unused wires
+  fc:cur_o -> cap [color="green", style=dashed];
+  fc:r6_o  -> cap [color="gold",  style=dashed];
+
+  // servo + receiver power from rail
+  rail:out -> ailL:pwr [color="red:saddlebrown", penwidth=1.6];
+  rail:out -> ailR:pwr [color="red:saddlebrown", penwidth=1.6];
+  rail:out -> elev:pwr [color="red:saddlebrown", penwidth=1.6];
+  rail:out -> rud:pwr  [color="red:saddlebrown", penwidth=1.6];
+  rail:out -> rx:pwr   [color="red:black",       penwidth=1.6, label="5V / GND"];
+}

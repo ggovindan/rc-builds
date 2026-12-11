@@ -72,6 +72,7 @@ Wire order right → left with the board face up. Labels come from the older LUX
 3. On USB only (no battery), find which servo each white wire drives: power a servo from the ESC BEC, touch its signal to one white wire and move the sticks.
 
 ## Plane wiring (minimum soldering: 3 joints on the board)
+Full colour diagram and tables: [WIRING.md](WIRING.md).
 ```
 Battery ──► ESC ──► motor (unchanged)
    │         └─ ESC 3-pin lead: red/black ─► servo power rail (5V BEC)
