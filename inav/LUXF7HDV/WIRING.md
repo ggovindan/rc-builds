@@ -35,11 +35,15 @@ TX and RX cross over: receiver TX → FC RX6, receiver RX → FC TX6.
 |---|---|---|
 | LiPo XT30 main lead | ESC BAT +/− | 🔴⚫ unchanged |
 | LiPo pigtail | 8-pin cable red/black (VBAT/G) | 🔴⚫ lever connectors |
-| ESC 3-pin lead red/black (5V BEC) | servo power rail **in** | 🔴⚫ |
-| Servo power rail **out** | each servo's + / − | 🔴🟤 servo lead red/brown |
-| Servo power rail **out** | receiver + / − (any channel) | 🔴⚫ |
+| ESC 3-pin lead red/black (5V BEC) | receiver **CH1** + / − | 🔴⚫ signal pin pulled out of the plug |
+| Receiver **CH4** + / − | Y-lead → aileron L and aileron R + / − | 🔴🟤 servo red/brown |
+| Receiver **CH5** + / − | Y-lead → elevator and rudder + / − | 🔴🟤 servo red/brown |
 
-Ground is shared through the battery negative: the ESC, the board (black wire) and the rail are all on the same ground. Don't power servos from the board's 5V pad.
+### The receiver is the servo power rail
+The receiver's **+** pins are all joined, and so are its **−** pins. The ESC's 5V BEC plugs into CH1 and powers the receiver, and those rows pass the power on to every servo. No separate rail board is needed.
+- **Pull the signal pin out of every plug that goes on the receiver** (ESC, both Y-leads or the servo plugs on them). Lift the small plastic latch with a needle, slide the pin out and tape it. The servo and ESC signals go to the flight controller instead. The receiver's own CH1/CH4/CH5 signal pins stay unconnected.
+- **Why the Y-leads:** CH2/CH3 carry the serial wires to the flight controller, so only CH1, CH4 and CH5 are free: 3 slots for 5 power plugs (ESC + 4 servos). Each Y-lead shares **power only**. Every servo still has its own signal wire to its own flight controller output.
+- Use only one 5V source (the ESC BEC). Ground is shared through the battery negative: the ESC, the board (black wire) and the receiver are on the same ground. Don't power servos from the board's 5V pad.
 
 ## Battery voltage on the TX16S
 The board measures the pack voltage on the red VBAT wire and sends it to the receiver over CRSF (the FC TX6 → receiver RX wire). The receiver relays it to the TX16S. **The receiver's own battery voltage-sense lead is no longer needed. Remove it**, so the radio doesn't get two competing battery readings.

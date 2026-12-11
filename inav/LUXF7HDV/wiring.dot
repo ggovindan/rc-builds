@@ -3,6 +3,7 @@
 // Two-colour edges (red + black/brown) are a +/− power pair.
 // Receiver jumper colours (orange/blue) are only a suggestion: label whatever you use.
 // Dashed = not used / taped off.
+// The receiver header is the servo power rail: ESC BEC in on CH1, servo power out on CH4/CH5 via Y-leads.
 // Render: dot -Tsvg wiring.dot -o wiring.svg
 digraph wiring {
   graph [rankdir=LR, fontname="Helvetica", fontsize=14, nodesep=0.5, ranksep=1.6, splines=spline,
@@ -16,7 +17,7 @@ digraph wiring {
     <tr><td port="main">main lead (XT30)</td></tr>
     <tr><td port="pig">pigtail + / −</td></tr></table>>];
 
-  // ---------- column 2: ESC + rail ----------
+  // ---------- column 2: ESC ----------
   esc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#e3ecff">
     <tr><td><b>ESC 25A</b></td></tr>
     <tr><td port="bat">BAT + / −</td></tr>
@@ -24,10 +25,6 @@ digraph wiring {
     <tr><td port="sig">3-pin lead: signal</td></tr>
     <tr><td port="bec">3-pin lead: red / black (5V BEC)</td></tr></table>>];
   motor [label=<<table border="1" cellborder="0" cellpadding="6" bgcolor="#e3ecff"><tr><td>Radial 1806 2280 kV motor</td></tr></table>>];
-  rail [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff6b3">
-    <tr><td><b>Servo power rail</b><br/>(5V from ESC BEC)</td></tr>
-    <tr><td port="in">in: + / −</td></tr>
-    <tr><td port="out">out: + / − to each servo and receiver</td></tr></table>>];
 
   // ---------- column 3: flight controller ----------
   fc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#dff5e1">
@@ -53,21 +50,26 @@ digraph wiring {
   rud  [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="5"><tr><td port="sig">signal</td><td port="pwr">+ / −</td><td><b>Rudder</b></td></tr></table>>];
   rx [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#f3e3ff">
     <tr><td><b>BetaFPV ELRS PWM receiver</b><br/>(5CH Micro assumed: confirm pins in web UI)</td></tr>
+    <tr><td bgcolor="#e9d2fb"><i>power hub: + / − rows are joined (5V from ESC BEC)</i></td></tr>
+    <tr><td port="ch1">CH1 + / − ← ESC red/black (power in)</td></tr>
+    <tr><td port="ch4">CH4 + / − → Y-lead → aileron L + R</td></tr>
+    <tr><td port="ch5">CH5 + / − → Y-lead → elevator + rudder</td></tr>
+    <tr><td bgcolor="#e9d2fb"><i>signal pins (CH1/CH4/CH5 signal pins unused)</i></td></tr>
     <tr><td port="ch2">CH2 signal = Serial TX</td></tr>
     <tr><td port="ch3">CH3 signal = Serial RX</td></tr>
-    <tr><td port="pwr">+ / − (any channel)</td></tr>
     <tr><td port="vs"><s>battery voltage-sense lead</s>: remove<br/>(voltage now comes from FC over CRSF)</td></tr></table>>];
   cap [label=<<table border="1" cellborder="0" cellpadding="5" bgcolor="#eeeeee"><tr><td>tape off<br/>(not used)</td></tr></table>>];
 
-  {rank=same; esc; rail; motor}
-  {rank=same; ailL; ailR; elev; rud; rx; cap}
+  {rank=same; esc; motor}
+  {rank=same; ailL; ailR; elev; rud}
+  {rank=same; rx; cap}
 
   // power
   battery:main -> esc:bat   [color="red:black", penwidth=3, label="XT30 main lead"];
   battery:pig  -> fc:vbat   [color="red", label="pigtail + (battery voltage → INAV → CRSF → TX16S)"];
   battery:pig  -> fc:g      [color="black", label="pigtail −"];
   esc:mot      -> motor     [color="gray30", label="unchanged"];
-  esc:bec      -> rail:in   [color="red:black", label="ESC lead red/black"];
+  esc:bec      -> rx:ch1    [color="red:black", label="ESC lead red/black only (signal pin pulled out of plug)"];
 
   // ESC throttle signal to FC
   esc:sig -> fc:led [color="goldenrod", label="ESC signal  [SOLDER 1]"];
@@ -86,10 +88,9 @@ digraph wiring {
   fc:cur_o -> cap [color="green", style=dashed];
   fc:r6_o  -> cap [color="gold",  style=dashed];
 
-  // servo + receiver power from rail
-  rail:out -> ailL:pwr [color="red:saddlebrown", penwidth=1.6];
-  rail:out -> ailR:pwr [color="red:saddlebrown", penwidth=1.6];
-  rail:out -> elev:pwr [color="red:saddlebrown", penwidth=1.6];
-  rail:out -> rud:pwr  [color="red:saddlebrown", penwidth=1.6];
-  rail:out -> rx:pwr   [color="red:black",       penwidth=1.6, label="5V / GND"];
+  // servo power from the receiver header (signal pins pulled out of every servo plug)
+  rx:ch4 -> ailL:pwr [color="red:saddlebrown", penwidth=1.6, label="Y-lead"];
+  rx:ch4 -> ailR:pwr [color="red:saddlebrown", penwidth=1.6];
+  rx:ch5 -> elev:pwr [color="red:saddlebrown", penwidth=1.6, label="Y-lead"];
+  rx:ch5 -> rud:pwr  [color="red:saddlebrown", penwidth=1.6];
 }

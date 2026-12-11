@@ -75,13 +75,14 @@ Wire order right → left with the board face up. Labels come from the older LUX
 Full colour diagram and tables: [WIRING.md](WIRING.md).
 ```
 Battery ──► ESC ──► motor (unchanged)
-   │         └─ ESC 3-pin lead: red/black ─► servo power rail (5V BEC)
+   │         └─ ESC 3-pin lead: red/black ─► receiver CH1 +/− (5V BEC; receiver = servo power rail)
    │                            signal ────► LED pad (S5)        ← solder 1
    └─ pigtail ─► 8-pin cable red/black (board power + battery voltage)
 
-8-pin cable whites (S1–S4) ─► servo signal pins; servo red/black on the rail
+8-pin cable whites (S1–S4) ─► servo signal wires
+servo red/brown ─► receiver CH4 +/− (ailerons, Y-lead), CH5 +/− (elevator + rudder, Y-lead)
 
-ELRS receiver: 5V/GND from the servo rail
+ELRS receiver: 5V/GND from the ESC on CH1 (signal pins pulled from all plugs on it)
                TX ─► RX6 pad                                       ← solder 2
                RX ─► TX6 pad                                       ← solder 3
 ```
