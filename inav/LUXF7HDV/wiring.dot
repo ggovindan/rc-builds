@@ -13,7 +13,7 @@ digraph wiring {
   // ---------- column 1: power ----------
   battery [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#ffe9c7">
     <tr><td><b>3S LiPo</b></td></tr>
-    <tr><td port="main">main lead (XT60)</td></tr>
+    <tr><td port="main">main lead (XT30)</td></tr>
     <tr><td port="pig">pigtail + / −</td></tr></table>>];
 
   // ---------- column 2: ESC + rail ----------
@@ -55,15 +55,16 @@ digraph wiring {
     <tr><td><b>BetaFPV ELRS PWM receiver</b><br/>(5CH Micro assumed: confirm pins in web UI)</td></tr>
     <tr><td port="ch2">CH2 signal = Serial TX</td></tr>
     <tr><td port="ch3">CH3 signal = Serial RX</td></tr>
-    <tr><td port="pwr">+ / − (any channel)</td></tr></table>>];
+    <tr><td port="pwr">+ / − (any channel)</td></tr>
+    <tr><td port="vs"><s>battery voltage-sense lead</s>: remove<br/>(voltage now comes from FC over CRSF)</td></tr></table>>];
   cap [label=<<table border="1" cellborder="0" cellpadding="5" bgcolor="#eeeeee"><tr><td>tape off<br/>(not used)</td></tr></table>>];
 
   {rank=same; esc; rail; motor}
   {rank=same; ailL; ailR; elev; rud; rx; cap}
 
   // power
-  battery:main -> esc:bat   [color="red:black", penwidth=3, label="main lead"];
-  battery:pig  -> fc:vbat   [color="red", label="pigtail +"];
+  battery:main -> esc:bat   [color="red:black", penwidth=3, label="XT30 main lead"];
+  battery:pig  -> fc:vbat   [color="red", label="pigtail + (battery voltage → INAV → CRSF → TX16S)"];
   battery:pig  -> fc:g      [color="black", label="pigtail −"];
   esc:mot      -> motor     [color="gray30", label="unchanged"];
   esc:bec      -> rail:in   [color="red:black", label="ESC lead red/black"];
@@ -79,7 +80,7 @@ digraph wiring {
 
   // receiver serial (crossed over)
   fc:rx6_o -> rx:ch2 [color="orange", label="RX6 ← receiver TX  [SOLDER 2]"];
-  fc:tx6_o -> rx:ch3 [color="blue",   label="TX6 → receiver RX  [SOLDER 3]"];
+  fc:tx6_o -> rx:ch3 [color="blue",   label="TX6 → receiver RX  [SOLDER 3]\n(also carries battery telemetry)"];
 
   // unused wires
   fc:cur_o -> cap [color="green", style=dashed];

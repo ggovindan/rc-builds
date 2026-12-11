@@ -33,13 +33,19 @@ TX and RX cross over: receiver TX → FC RX6, receiver RX → FC TX6.
 ## Power
 | From | To | Wires |
 |---|---|---|
-| LiPo main lead | ESC BAT +/− | 🔴⚫ unchanged |
+| LiPo XT30 main lead | ESC BAT +/− | 🔴⚫ unchanged |
 | LiPo pigtail | 8-pin cable red/black (VBAT/G) | 🔴⚫ lever connectors |
 | ESC 3-pin lead red/black (5V BEC) | servo power rail **in** | 🔴⚫ |
 | Servo power rail **out** | each servo's + / − | 🔴🟤 servo lead red/brown |
 | Servo power rail **out** | receiver + / − (any channel) | 🔴⚫ |
 
 Ground is shared through the battery negative: the ESC, the board (black wire) and the rail are all on the same ground. Don't power servos from the board's 5V pad.
+
+## Battery voltage on the TX16S
+The board measures the pack voltage on the red VBAT wire and sends it to the receiver over CRSF (the FC TX6 → receiver RX wire). The receiver relays it to the TX16S. **The receiver's own battery voltage-sense lead is no longer needed. Remove it**, so the radio doesn't get two competing battery readings.
+- INAV: telemetry is on by default (Configuration tab → Telemetry). In the Setup tab, compare the voltage with a multimeter and adjust `vbat_scale` if needed.
+- ELRS: telemetry ratio must not be Off (ELRS Lua script on the TX16S).
+- TX16S: Model → Telemetry → delete the old battery sensor, then **Discover new sensors**. Battery voltage appears as `RxBt`, alongside `Curr`/`Capa`/`Bat%` if current sensing is set up. Link quality, RSSI, and later GPS speed and altitude also come over the same link.
 
 ## Receiver (BetaFPV ELRS PWM)
 - Plug female Dupont or servo-extension jumpers onto the receiver pins, so no soldering is needed at the receiver.
