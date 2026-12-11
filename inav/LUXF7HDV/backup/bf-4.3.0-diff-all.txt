@@ -1,0 +1,55 @@
+
+Entering CLI Mode, type 'exit' to return, or 'help'
+
+# version
+# Betaflight / STM32F7X2 (S7X2) 4.3.0 Apr 25 2022 / 01:06:24 (9d71184) MSP API: 1.44
+# config: manufacturer_id: LMNR, board_name: LUXF7HDV, version: c2b8c0d3, date: 2021-06-18T03:42:42Z
+# board: manufacturer_id: LMNR, board_name: LUXF7HDV
+
+# diff all
+
+# version
+# Betaflight / STM32F7X2 (S7X2) 4.3.0 Apr 25 2022 / 01:06:24 (9d71184) MSP API: 1.44
+# config: manufacturer_id: LMNR, board_name: LUXF7HDV, version: c2b8c0d3, date: 2021-06-18T03:42:42Z
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name LUXF7HDV
+manufacturer_id LMNR
+mcu_id 000900224847500220343432
+signature 
+
+# master
+set acc_calibration = -466,597,-574,1
+
+profile 0
+
+profile 1
+
+profile 2
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+rateprofile 4
+
+rateprofile 5
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save
+# 
