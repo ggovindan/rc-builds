@@ -14,13 +14,13 @@ digraph wiring {
   // ---------- column 1: power ----------
   battery [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#ffe9c7">
     <tr><td><b>3S LiPo</b></td></tr>
-    <tr><td port="main">main lead (XT30)</td></tr>
-    <tr><td port="pig">pigtail + / −</td></tr></table>>];
+    <tr><td port="main">main lead (XT30)</td></tr></table>>];
 
   // ---------- column 2: ESC ----------
   esc [label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#e3ecff">
     <tr><td><b>ESC 25A</b></td></tr>
-    <tr><td port="bat">BAT + / −</td></tr>
+    <tr><td port="bat">battery leads + / − (XT30)</td></tr>
+    <tr><td port="tap" bgcolor="#ffd6d6">tap on battery leads (solder + heat-shrink)</td></tr>
     <tr><td port="mot">motor wires</td></tr>
     <tr><td port="sig">3-pin lead: signal</td></tr>
     <tr><td port="bec">3-pin lead: red / black (5V BEC)</td></tr></table>>];
@@ -66,8 +66,8 @@ digraph wiring {
 
   // power
   battery:main -> esc:bat   [color="red:black", penwidth=3, label="XT30 main lead"];
-  battery:pig  -> fc:vbat   [color="red", label="pigtail + (battery voltage → INAV → CRSF → TX16S)"];
-  battery:pig  -> fc:g      [color="black", label="pigtail −"];
+  esc:tap      -> fc:vbat   [color="red", label="tap + [SOLDER 4]  (battery voltage → INAV → CRSF → TX16S)"];
+  esc:tap      -> fc:g      [color="black", label="tap −"];
   esc:mot      -> motor     [color="gray30", label="unchanged"];
   esc:bec      -> rx:ch1    [color="red:black", label="ESC lead red/black only (signal pin pulled out of plug)"];
 

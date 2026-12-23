@@ -10,8 +10,8 @@ Wire order right → left with the board face up. Labels come from the LUX F7 (n
 
 | Wire colour | FC signal | Connects to |
 |---|---|---|
-| 🔴 red | VBAT | battery pigtail **+** (powers the board, battery voltage reading) |
-| ⚫ black | G | battery pigtail **−** |
+| 🔴 red | VBAT | tap on the ESC red battery lead (powers the board, battery voltage reading) |
+| ⚫ black | G | tap on the ESC black battery lead |
 | 🟢 green | CURR | nothing (tape off) |
 | 🟡 yellow | R6 / ESC telemetry | nothing (tape off) |
 | ⚪ white (next to yellow) | S1 | aileron L servo signal* |
@@ -21,7 +21,7 @@ Wire order right → left with the board face up. Labels come from the LUX F7 (n
 
 \* Which servo each output drives comes from INAV's Mixer tab. Confirm with the servo test (USB only, no battery) and label each white wire.
 
-## Flight controller pads (solder: the only 3 joints)
+## Flight controller pads (solder: the 3 joints on the board; the 4th is the ESC battery-lead tap below)
 | Pad (left edge) | INAV | Connects to | Suggested jumper colour |
 |---|---|---|---|
 | **LED** | S5 = motor | ESC 3-pin lead **signal** (white/yellow) | 🟡 as on the ESC lead |
@@ -34,10 +34,18 @@ TX and RX cross over: receiver TX → FC RX6, receiver RX → FC TX6.
 | From | To | Wires |
 |---|---|---|
 | LiPo XT30 main lead | ESC BAT +/− | 🔴⚫ unchanged |
-| LiPo pigtail | 8-pin cable red/black (VBAT/G) | 🔴⚫ lever connectors |
+| ESC battery leads (tap) | 8-pin cable red/black (VBAT/G) | 🔴⚫ solder + heat-shrink |
 | ESC 3-pin lead red/black (5V BEC) | receiver **CH1** + / − | 🔴⚫ signal pin pulled out of the plug |
 | Receiver **CH4** + / − | Y-lead → aileron L and aileron R + / − | 🔴🟤 servo red/brown |
 | Receiver **CH5** + / − | Y-lead → elevator and rudder + / − | 🔴🟤 servo red/brown |
+
+### Board power: tap on the ESC battery leads
+The board takes its power and battery voltage from the ESC's own battery leads, so every pack just plugs into the ESC's XT30 as usual. There's no second plug to forget.
+1. Battery unplugged. Strip a ~5 mm window in the middle of the ESC's red battery lead without cutting it. Wrap the board's **red** wire around it, solder and heat-shrink.
+2. Do the same with the board's **black** wire on the ESC's black lead. Easier: solder both thin wires onto the back of the ESC's XT30 next to the thick wires.
+3. Multimeter before any battery: red ↔ black must **not** be shorted.
+
+Don't use the ESC's 3-pin lead for this. It only carries 5V from the BEC, not battery voltage.
 
 ### The receiver is the servo power rail
 The receiver's **+** pins are all joined, and so are its **−** pins. The ESC's 5V BEC plugs into CH1 and powers the receiver, and those rows pass the power on to every servo. No separate rail board is needed.

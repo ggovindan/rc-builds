@@ -71,13 +71,13 @@ Wire order right → left with the board face up. Labels come from the older LUX
 2. Connect the battery to red/black only. INAV's Setup tab should show the pack voltage.
 3. On USB only (no battery), find which servo each white wire drives: power a servo from the ESC BEC, touch its signal to one white wire and move the sticks.
 
-## Plane wiring (minimum soldering: 3 joints on the board)
+## Plane wiring (minimum soldering: 3 joints on the board + 1 tap on the ESC battery leads)
 Full colour diagram and tables: [WIRING.md](WIRING.md).
 ```
 Battery ──► ESC ──► motor (unchanged)
    │         └─ ESC 3-pin lead: red/black ─► receiver CH1 +/− (5V BEC; receiver = servo power rail)
    │                            signal ────► LED pad (S5)        ← solder 1
-   └─ pigtail ─► 8-pin cable red/black (board power + battery voltage)
+   └─ tap on ESC battery leads ─► 8-pin cable red/black (board power + battery voltage)  ← solder 4
 
 8-pin cable whites (S1–S4) ─► servo signal wires
 servo red/brown ─► receiver CH4 +/− (ailerons, Y-lead), CH5 +/− (elevator + rudder, Y-lead)
