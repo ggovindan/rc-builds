@@ -98,10 +98,11 @@ ELRS receiver: 5V/GND from the ESC on CH1 (signal pins pulled from all plugs on 
 2. 6-position accelerometer calibration.
 3. VBAT reading matches a multimeter. Adjust `vbat_scale`.
 4. Receiver tab: sticks move the right channels.
-5. Each servo output moves the right surface the right way. Check the ESC arms on S5 and spins the motor, without the prop on.
-6. Angle mode: tilt the plane by hand and check the surfaces push back toward level.
-7. Failsafe.
-8. Blackbox: check the Blackbox tab sees the 16 MB flash.
+5. `feature PWM_OUTPUT_ENABLE` is on (otherwise no servo or ESC signal at all).
+6. Each servo output moves the right surface the right way. Check the ESC arms on S5 and spins the motor, without the prop on.
+7. Angle mode: tilt the plane by hand and check the surfaces push back toward level.
+8. Failsafe.
+9. Blackbox: check the Blackbox tab sees the 16 MB flash.
 
 ## Flash log (2026-12-10)
 - Saved the Betaflight 4.3.0 config to `backup/`: `diff all`, `resource`, `timer`, `serial`. The board's live pin config matched the unified-target file exactly.

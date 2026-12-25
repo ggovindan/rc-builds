@@ -65,10 +65,18 @@ The board measures the pack voltage on the red VBAT wire and sends it to the rec
   - On the Model tab, set the serial-capable pin to **Serial TX**. Its partner pin becomes **Serial RX**. Protocol CRSF.
   - On the 5CH Micro that's **CH2 = TX, CH3 = RX**. Use whatever pins the web UI shows for your unit.
 
-## INAV settings
+## INAV settings (bench-tested 2026-12-25)
+Full working config: [`backup/inav-9.1.0-diff-all-bench-ok.txt`](backup/inav-9.1.0-diff-all-bench-ok.txt). Restore it in the CLI by pasting the file, then `save`.
+- **Outputs on:** `feature PWM_OUTPUT_ENABLE` (Configuration tab: "Enable motor and servo output"). **Off by default: without it the servos stay limp and the ESC never gives its ready beeps**, even though INAV shows the outputs moving.
 - **Ports:** Serial RX **off** on UART1, **on** for UART6. Receiver protocol CRSF.
-- **Outputs:** motor protocol Standard PWM, servos 50 Hz. Check S5 = motor and S1–S4 = servos.
-- **Mixer:** Airplane, ailerons + elevator + rudder.
+- **Outputs:** motor protocol Standard PWM, servos 50 Hz. S1/S2 = ailerons, S3 = elevator, S4 = rudder (reversed: `smix 3 4 2 -100 0 -1`), S5 = motor.
+- **Modes:** ARM on CH5 (TX16S switch SF) high. CH6 (switch SB): 1000 = Angle, 1500 = Horizon, 2000 = Manual. No barometer or GPS, so no altitude hold yet.
+- **Settings are locked while armed or while the arm switch is on:** disarm (SF) before changing anything in the CLI or Configurator.
+
+## TX16S model
+- Plain channels only: CH1 Ail, CH2 Ele, CH3 Thr, CH4 Rud, all 100%, no switches on the lines. INAV does the plane mixing now. Remove old plane mixes, throttle cuts and **Special Function overrides** (an old SA override held CH2–CH4 at center).
+- CH5 = SF (arm), CH6 = SB (modes).
+- Receiver serial wires: if INAV sees no receiver, swap TX/RX at the receiver first. It fixed it here.
 
 ## Before the first battery (prop off)
 1. Multimeter: black ↔ GND pad beeps, red ↔ GND does **not**.
